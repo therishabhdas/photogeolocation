@@ -1,6 +1,0 @@
-numpy
-pandas
-matplotlib
-huggingface_hub
-pytest
-scikit-learn
