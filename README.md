@@ -4,17 +4,21 @@ A forensic machine learning project that predicts where a street view photo was 
 
 Built on the free [OpenStreetView-5M](https://huggingface.co/datasets/osv5m/osv5m) dataset, the model reports its best location guess, a confidence radius, and similar reference photos as evidence, scored by distance error in km.
 
-## Results so far
+## Results
 
-50,000 OpenStreetView-5M photos; validation split by creator.
+Official OpenStreetView-5M test set (210,122 photos).
 
-| Method                     | Median error | Mean error | Within 750 km |
-| -------------------------- | ------------ | ---------- | ------------- |
-| Nearest photo (StreetCLIP) | 417 km       | 1383 km    | 69.7%         |
-| Map cells + re-ranking     | 280 km       | 919 km     | 80.2%         |
+| Method                         | Median | Mean    | Country | Geoscore |
+| ------------------------------ | ------ | ------- | ------- | -------- |
+| Nearest photo, 50k references  | 641 km | 2195 km | 57.5%   | 2832     |
+| Nearest photo, 200k references | 454 km | 1877 km | 63.5%   | 3114     |
+| Map cells + re-ranking         | 391 km | 1639 km | 65.3%   | 3236     |
 
-Splitting by sequence instead gave a 216 km median for nearest photo.
-This was leakage: the same creators appeared on both sides.
+## Limitations
+
+- The confidence radius targets 90% but covered 76–89% on the test set.
+- Re-ranking is worse than nearest photo within 25 km (9.4% vs 12.3%).
+- Tested on street view photos only.
 
 ## Project structure
 
