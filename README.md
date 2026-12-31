@@ -37,21 +37,71 @@ The 90% radius held 91.9% overall.
 
 ## A leak worth knowing about
 
-In an early test with 50,000 photos, splitting by sequence gave a 216 km median error for nearest photo. Splitting by creator gave 417 km, because the same people had photographed the same roads on both sides of the first split.
+With 200,000 photos, splitting by sequence gave a 119 km median error for nearest photo. Splitting by creator gave 497 km, because the same people had photographed the same roads on both sides of the first split.
 
 ## Run it
 
-1. On Kaggle (GPU), run `notebooks/pipeline.ipynb`.
+### 1. Get the code
+
+```bash
+git clone https://github.com/therishabhdas/photogeolocation.git
+cd photogeolocation
+```
+
+### 2. Build the model files (Kaggle, GPU and internet on)
+
+The model files are not in this repo, so create them first:
+
+1. Run `notebooks/pipeline.ipynb`.
 2. Run `notebooks/evaluate.ipynb` with the pipeline output as input.
-3. Put `final.pt` (from evaluate), `emb.npy` and `subset.csv` (from pipeline) in `data/`.
-4. Install and start the demo:
+3. Run `notebooks/radius50.ipynb` with both outputs as inputs.
+
+These runs take several hours in total.
+
+### 3. Start the demo on your computer
+
+Put `final.pt` (from radius50), `emb.npy` and `subset.csv` (from pipeline) in `data/`.
+Then, from the project folder:
 
 ```bash
 pip install -r requirements.txt
+```
+
+**Private (default):** only your computer can open it.
+
+```bash
 python -m app.app --data data
 ```
 
-Run the tests with `python -m pytest`.
+Open the local address it prints, usually `http://127.0.0.1:7860`.
+
+**Public:** creates a temporary `gradio.live` link.
+
+```bash
+python -m app.app --data data --share
+```
+
+Anyone with the link can use the demo while it is running. Photos they upload are
+processed on your machine. Press `Ctrl+C` to stop.
+
+The first start downloads StreetCLIP, which is over 1 GB.
+
+### Or start the demo on Kaggle
+
+Add the pipeline and radius50 outputs as inputs, then run:
+
+```python
+!git clone https://github.com/therishabhdas/photogeolocation.git
+!cd photogeolocation && python -u -m app.app --data /kaggle/input --share
+```
+
+`--share` is required on Kaggle, because the private address cannot be opened from your browser.
+
+## Tests
+
+```bash
+python -m pytest
+```
 
 ## Project structure
 

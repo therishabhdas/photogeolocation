@@ -12,6 +12,7 @@ from src.model import Locator
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--data", default="data", help="folder with final.pt, emb.npy, subset.csv")
+parser.add_argument("--share", action="store_true", help="create a public link")
 args = parser.parse_args()
 find = lambda name: next(Path(args.data).rglob(name))
 device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -66,4 +67,4 @@ def locate(image):
     return text, fig
 
 gr.Interface(locate, gr.Image(type="pil"), [gr.Markdown(), gr.Plot()],
-             title="photogeolocation").launch(share=True)
+             title="photogeolocation").launch(share=args.share)
