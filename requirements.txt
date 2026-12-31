@@ -1,8 +1,10 @@
-huggingface_hub
-pandas
 numpy
+pandas
 torch
 transformers
 pillow
 scikit-learn
+huggingface_hub
 gradio
+plotly
+pytest
